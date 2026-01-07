@@ -4,12 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:rso_login/core/utils/extension/context_extension.dart';
+import 'package:rso_login/core/utils/theme/app_colors.dart';
+import 'package:rso_login/features/authentication/presentation/providers/auth_notifier.dart';
 import 'package:rso_login/features/authentication/presentation/screen/home_screen.dart';
 
-import '../../../../core/utils/api_result.dart';
+import '../../../../core/utils/enum/api_result.dart';
 import '../../../../core/model/base_response.dart';
-import '../../domain/entities/login_request.dart';
-import '../providers/auth_providers.dart';
+import '../../../../core/utils/enum/auth_state.dart';
+import '../../domain/model/login_request.dart';
 import '../providers/auth_state.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -29,7 +32,7 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  Future<BaseResponseR<dynamic>>? _future;
+  Future<BaseResponse<dynamic>>? _future;
   final _userIdController = TextEditingController();
   final _userPasswordController = TextEditingController();
   String _deviceName = '';
@@ -50,10 +53,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   //Get OTP Method
   Future<void> _logIn() async {
-    final notifier = ref.read(authNotifierProvider.notifier);
+    final notifier = ref.read(authProvider.notifier);
 
-    final result = await notifier.loginReg(
-      LoginRequest(
+    final result = await notifier.login(
+      request: LoginRequest(
         deviceId: widget.deviceId,
         password: _userPasswordController.text,
         userCode: _userIdController.text.trim(),
@@ -69,10 +72,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         MaterialPageRoute(builder: (context) => HomeScreen()),
       );
     } else {
-      final errorMessage = result.error ?? "Something went wrong";
+      final errorMessage = result.error;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(errorMessage), backgroundColor: Colors.red),
+        SnackBar(content: Text(errorMessage), backgroundColor: AppColors.error),
       );
     }
   }
@@ -112,7 +115,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final authState = ref.watch(authNotifierProvider);
+    final authState = ref.watch(authProvider);
+    final theme = context.theme;
 
     return Scaffold(
       body: Stack(
@@ -120,8 +124,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           SizedBox(
             child: Column(
               children: [
-                Expanded(child: Container(color: Color(0xFFF49627))),
-                Expanded(child: Container(color: Color(0xffF6F8FA))),
+                Expanded(child: Container(color: AppColors.primaryLight)),
+                Expanded(child: Container(color: AppColors.backgroundLight)),
               ],
             ),
           ),
@@ -139,7 +143,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               SizedBox(width: 10),
               Card(
                 margin: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                color: Color(0xffF6F8FA),
+                color: AppColors.backgroundLight,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadiusGeometry.circular(16),
                 ),
@@ -159,9 +163,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
                             child: Text(
                               "Login with user id",
-                              style: TextStyle(
-                                color: Color(0xFFFF7A00),
-                                fontSize: 20,
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                color: AppColors.primary,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -171,12 +174,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             controller: _userIdController,
                             decoration: InputDecoration(
                               label: Text("Enter User Name"),
-                              focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey),
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey),
-                              ),
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
@@ -190,13 +187,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           TextFormField(
                             decoration: InputDecoration(
                               label: Text("Enter password"),
-                              focusedBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey),
+                              contentPadding: EdgeInsets.symmetric(
+                                vertical: 6,
+                                horizontal: 6,
                               ),
-                              enabledBorder: OutlineInputBorder(
-                                borderSide: BorderSide(color: Colors.grey),
-                              ),
-                              contentPadding: EdgeInsets.symmetric(vertical: 6,horizontal: 6),
                               suffix: IconButton(
                                 onPressed: () {
                                   _toggle();
@@ -230,16 +224,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     ? null
                                     : _logIn,
                                 style: ElevatedButton.styleFrom(
-                                  foregroundColor: Colors.white,
-                                  backgroundColor: Color(0xFFFF7A00),
+                                  foregroundColor: AppColors.white,
+                                  backgroundColor: AppColors.primary,
                                   minimumSize: Size(double.infinity, 50),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                 ),
                                 child: authState.status == AuthStatus.loading
-                                    ? const CircularProgressIndicator(
-                                        color: Colors.white,
+                                    ? CircularProgressIndicator(
+                                        color: AppColors.white,
                                       )
                                     : const Text('Register'),
                               );

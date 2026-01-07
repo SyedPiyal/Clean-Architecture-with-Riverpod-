@@ -1,12 +1,10 @@
 import 'dart:core';
-
 import 'package:json_annotation/json_annotation.dart';
-
-import '../utils/api_result.dart';
+import '../utils/enum/api_result.dart';
 
 @JsonSerializable(genericArgumentFactories: true)
-class BaseResponseR<T> {
-  BaseResponseR({
+class BaseResponse<T> {
+  BaseResponse({
     this.data,
     this.statusCode = 0,
     this.message = '',
@@ -21,14 +19,6 @@ class BaseResponseR<T> {
 
   APIResultType get type {
     if (statusCode == 200) {
-      // if (data is List) {
-      //   if ((data as List).isEmpty) {
-      //     return APIResultType.error;
-      //   } else {
-      //     return APIResultType.success;
-      //   }
-      // } else {
-      // }
       return APIResultType.success;
     } else if (statusCode == 401) {
       return APIResultType.unauthorized;
@@ -39,20 +29,24 @@ class BaseResponseR<T> {
 
   String get error => errors != null
       ? errors!.length > 0
-      ? errors!.values.map((e) => e.join(',')).join('\n')
-      : message
+            ? errors!.values.map((e) => e.join(',')).join('\n')
+            : message
       : message;
 
-  factory BaseResponseR.fromJson(
-      Map<String, dynamic> json, Function(dynamic) create) {
-    final error =
-    json['errors'] == null ? null : json['errors'] as Map<String, dynamic>;
-    return BaseResponseR(
+  factory BaseResponse.fromJson(
+    Map<String, dynamic> json,
+    Function(dynamic) create,
+  ) {
+    final error = json['errors'] == null
+        ? null
+        : json['errors'] as Map<String, dynamic>;
+    return BaseResponse(
       message: json['message'] ?? '',
       statusCode: json['status'] ?? 404,
       data: json['data'] == null ? null : create(json['data']),
-      errors: error?.map((key, value) =>
-          MapEntry(key, List<String>.from(value.map((x) => x)))),
+      errors: error?.map(
+        (key, value) => MapEntry(key, List<String>.from(value.map((x) => x))),
+      ),
     );
   }
 }

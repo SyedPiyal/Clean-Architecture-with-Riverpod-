@@ -4,11 +4,12 @@ import 'package:device_info_plus/device_info_plus.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:rso_login/core/utils/theme/app_colors.dart';
 import 'package:rso_login/features/authentication/presentation/screen/otp_screen.dart';
-import '../../../../core/utils/api_result.dart';
-import '../../domain/entities/setup_request.dart';
-import '../providers/auth_providers.dart';
-import '../providers/auth_state.dart';
+import '../../../../core/utils/enum/api_result.dart';
+import '../../../../core/utils/enum/auth_state.dart';
+import '../../domain/model/setup_request.dart';
+import '../providers/auth_notifier.dart';
 
 class DeviceRegisterScreen extends ConsumerStatefulWidget {
   final bool newDeviceRequest;
@@ -66,10 +67,11 @@ class _DeviceRegisterScreenState extends ConsumerState<DeviceRegisterScreen> {
   }
 
   Future<void> _requestOtp() async {
-    final notifier = ref.read(authNotifierProvider.notifier);
+    // Get notifier from Riverpod
+    final authNotifier = ref.read(authProvider.notifier);
 
-    final result = await notifier.requestOtp(
-      SetupRequest(
+    final result = await authNotifier.requestOtp(
+      request: SetupRequest(
         deviceId: _installationId,
         deviceModel: '$_deviceName $_deviceModel',
         deviceOs: _osVersion,
@@ -89,17 +91,17 @@ class _DeviceRegisterScreenState extends ConsumerState<DeviceRegisterScreen> {
         ),
       );
     } else {
-      final errorMessage = result.error ?? "Something went wrong";
+      final errorMessage = result.error;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(errorMessage), backgroundColor: Colors.red),
+        SnackBar(content: Text(errorMessage), backgroundColor: AppColors.error),
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final authState = ref.watch(authNotifierProvider);
+    final authState = ref.watch(authProvider);
 
     return Scaffold(
       body: Stack(
@@ -107,8 +109,8 @@ class _DeviceRegisterScreenState extends ConsumerState<DeviceRegisterScreen> {
           SizedBox(
             child: Column(
               children: [
-                Expanded(child: Container(color: Color(0xFFF49627))),
-                Expanded(child: Container(color: Color(0xffF6F8FA))),
+                Expanded(child: Container(color: AppColors.primaryLight)),
+                Expanded(child: Container(color: AppColors.backgroundLight)),
               ],
             ),
           ),
@@ -125,7 +127,7 @@ class _DeviceRegisterScreenState extends ConsumerState<DeviceRegisterScreen> {
               SizedBox(width: 10),
               Card(
                 margin: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                color: Color(0xffF6F8FA),
+                color: AppColors.backgroundLight,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadiusGeometry.circular(16),
                 ),
@@ -140,12 +142,6 @@ class _DeviceRegisterScreenState extends ConsumerState<DeviceRegisterScreen> {
                           controller: _userIdController,
                           decoration: InputDecoration(
                             label: Text('Enter User Id'),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(color: Colors.grey),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: BorderSide(color: Colors.grey),
-                            ),
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
@@ -159,17 +155,9 @@ class _DeviceRegisterScreenState extends ConsumerState<DeviceRegisterScreen> {
                           onPressed: authState.status == AuthStatus.loading
                               ? null
                               : _requestOtp,
-                          style: ElevatedButton.styleFrom(
-                            foregroundColor: Colors.white,
-                            backgroundColor: Color(0xFFFF7A00),
-                            minimumSize: Size(double.infinity, 50),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
                           child: authState.status == AuthStatus.loading
                               ? const CircularProgressIndicator(
-                                  color: Colors.white,
+                                  color: AppColors.white,
                                 )
                               : const Text('Register'),
                         ),

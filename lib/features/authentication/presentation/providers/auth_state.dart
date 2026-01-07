@@ -1,6 +1,6 @@
-import '../../domain/entities/setup_response.dart';
+import '../../../../core/utils/enum/auth_state.dart';
+import '../../domain/model/setup_response.dart';
 
-enum AuthStatus { initial, loading, success, error }
 
 class AuthState {
   final AuthStatus status;

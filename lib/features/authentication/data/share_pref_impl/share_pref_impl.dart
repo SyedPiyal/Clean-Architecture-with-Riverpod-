@@ -1,8 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../domain/share_pref/share_pref.dart';
 
-import 'auth_local_data_source.dart';
-
-class AuthLocalDataSourceImpl implements AuthLocalDataSource {
+class SharePreferImpl implements SharePrefer {
   static const _tokenKey = 'access_token';
 
   @override

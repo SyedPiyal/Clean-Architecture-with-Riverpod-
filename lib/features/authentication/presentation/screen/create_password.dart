@@ -4,12 +4,14 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:rso_login/core/utils/extension/context_extension.dart';
+import 'package:rso_login/core/utils/theme/app_colors.dart';
+import 'package:rso_login/features/authentication/presentation/providers/auth_notifier.dart';
 import 'package:rso_login/features/authentication/presentation/screen/login_screen.dart';
-import '../../../../core/utils/api_result.dart';
+import '../../../../core/utils/enum/api_result.dart';
 import '../../../../core/model/base_response.dart';
-import '../../domain/entities/setup_request.dart';
-import '../providers/auth_providers.dart';
-import '../providers/auth_state.dart';
+import '../../../../core/utils/enum/auth_state.dart';
+import '../../domain/model/setup_request.dart';
 
 class CreatePasswordScreen extends ConsumerStatefulWidget {
   final String deviceId;
@@ -30,7 +32,7 @@ class _CreatePasswordScreenState extends ConsumerState<CreatePasswordScreen> {
   // variables
   final _userPasswordController = TextEditingController();
   final _userConfrimPasswordController = TextEditingController();
-  Future<BaseResponseR<dynamic>>? _future;
+  Future<BaseResponse<dynamic>>? _future;
   final GlobalKey<FormState> _formKey = GlobalKey();
   final deviceInfoPlugin = DeviceInfoPlugin();
   String _deviceModel = '';
@@ -38,10 +40,10 @@ class _CreatePasswordScreenState extends ConsumerState<CreatePasswordScreen> {
 
   //Verify OTP
   Future<void> _createPassword() async {
-    final notifier = ref.read(authNotifierProvider.notifier);
+    final notifier = ref.read(authProvider.notifier);
 
     final result = await notifier.changePassword(
-      SetupRequest(
+      request: SetupRequest(
         deviceId: widget.deviceId,
         userCode: widget.userCode,
         password: _userPasswordController.text,
@@ -66,7 +68,7 @@ class _CreatePasswordScreenState extends ConsumerState<CreatePasswordScreen> {
       final errorMessage = result.error ?? "Something went wrong";
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(errorMessage), backgroundColor: Colors.red),
+        SnackBar(content: Text(errorMessage), backgroundColor: AppColors.error),
       );
     }
   }
@@ -120,7 +122,8 @@ class _CreatePasswordScreenState extends ConsumerState<CreatePasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final authState = ref.watch(authNotifierProvider);
+    final authState = ref.watch(authProvider);
+    final theme = context.theme;
 
     return Scaffold(
       body: Stack(
@@ -128,8 +131,8 @@ class _CreatePasswordScreenState extends ConsumerState<CreatePasswordScreen> {
           SizedBox(
             child: Column(
               children: [
-                Expanded(child: Container(color: Color(0xFFF49627))),
-                Expanded(child: Container(color: Color(0xffF6F8FA))),
+                Expanded(child: Container(color: AppColors.primaryLight)),
+                Expanded(child: Container(color: AppColors.backgroundLight)),
               ],
             ),
           ),
@@ -170,10 +173,8 @@ class _CreatePasswordScreenState extends ConsumerState<CreatePasswordScreen> {
                               ),
                               child: Text(
                                 "Create Password",
-                                style: TextStyle(
-                                  color: Color(0xFFFF7A00),
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                                style: theme.textTheme.bodyLarge?.copyWith(
+                                  color: theme.colorScheme.primary,
                                 ),
                               ),
                             ),

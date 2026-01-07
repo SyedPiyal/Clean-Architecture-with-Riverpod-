@@ -45,9 +45,9 @@ dependencies:
   retrofit_generator: 10.0.5
   json_serializable: ^6.11.1
   riverpod_annotation: ^4.0.0
-  shared_preferences:
-  get_it:
-  injectable:
+  shared_preferences: ^2.5.3
+  get_it: ^8.2.0
+  injectable: ^2.5.1
 
 
 

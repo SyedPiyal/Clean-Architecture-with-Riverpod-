@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'auth_api_service.dart';
+part of 'network_service.dart';
 
 // dart format off
 
@@ -10,8 +10,8 @@ part of 'auth_api_service.dart';
 
 // ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations,unused_element_parameter
 
-class _AuthApiService implements AuthApiService {
-  _AuthApiService(this._dio, {this.baseUrl, this.errorLogger});
+class _NetworkService implements NetworkService {
+  _NetworkService(this._dio, {this.baseUrl, this.errorLogger});
 
   final Dio _dio;
 
@@ -20,13 +20,13 @@ class _AuthApiService implements AuthApiService {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<BaseResponseR<SetupResponse>> getOTP(SetupRequest setupRequest) async {
+  Future<BaseResponse<SetupResponse>> getOTP(SetupRequest setupRequest) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(setupRequest.toJson());
-    final _options = _setStreamType<BaseResponseR<SetupResponse>>(
+    final _options = _setStreamType<BaseResponse<SetupResponse>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -37,9 +37,9 @@ class _AuthApiService implements AuthApiService {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late BaseResponseR<SetupResponse> _value;
+    late BaseResponse<SetupResponse> _value;
     try {
-      _value = BaseResponseR<SetupResponse>.fromJson(
+      _value = BaseResponse<SetupResponse>.fromJson(
         _result.data!,
         (json) => SetupResponse.fromJson(json as Map<String, dynamic>),
       );
@@ -51,7 +51,7 @@ class _AuthApiService implements AuthApiService {
   }
 
   @override
-  Future<BaseResponseR<SetupResponse>> verifyOTP(
+  Future<BaseResponse<SetupResponse>> verifyOTP(
     SetupRequest setupRequest,
   ) async {
     final _extra = <String, dynamic>{};
@@ -59,7 +59,7 @@ class _AuthApiService implements AuthApiService {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(setupRequest.toJson());
-    final _options = _setStreamType<BaseResponseR<SetupResponse>>(
+    final _options = _setStreamType<BaseResponse<SetupResponse>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -70,9 +70,9 @@ class _AuthApiService implements AuthApiService {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late BaseResponseR<SetupResponse> _value;
+    late BaseResponse<SetupResponse> _value;
     try {
-      _value = BaseResponseR<SetupResponse>.fromJson(
+      _value = BaseResponse<SetupResponse>.fromJson(
         _result.data!,
         (json) => SetupResponse.fromJson(json as Map<String, dynamic>),
       );
@@ -84,7 +84,7 @@ class _AuthApiService implements AuthApiService {
   }
 
   @override
-  Future<BaseResponseR<SetupResponse>> changeAppPassword(
+  Future<BaseResponse<SetupResponse>> changeAppPassword(
     SetupRequest setupRequest,
   ) async {
     final _extra = <String, dynamic>{};
@@ -92,7 +92,7 @@ class _AuthApiService implements AuthApiService {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(setupRequest.toJson());
-    final _options = _setStreamType<BaseResponseR<SetupResponse>>(
+    final _options = _setStreamType<BaseResponse<SetupResponse>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -103,9 +103,9 @@ class _AuthApiService implements AuthApiService {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late BaseResponseR<SetupResponse> _value;
+    late BaseResponse<SetupResponse> _value;
     try {
-      _value = BaseResponseR<SetupResponse>.fromJson(
+      _value = BaseResponse<SetupResponse>.fromJson(
         _result.data!,
         (json) => SetupResponse.fromJson(json as Map<String, dynamic>),
       );
@@ -117,15 +117,13 @@ class _AuthApiService implements AuthApiService {
   }
 
   @override
-  Future<BaseResponseR<LoginResponse>> signIn(
-    LoginRequest signInRequest,
-  ) async {
+  Future<BaseResponse<LoginResponse>> signIn(LoginRequest signInRequest) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(signInRequest.toJson());
-    final _options = _setStreamType<BaseResponseR<LoginResponse>>(
+    final _options = _setStreamType<BaseResponse<LoginResponse>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -136,9 +134,9 @@ class _AuthApiService implements AuthApiService {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late BaseResponseR<LoginResponse> _value;
+    late BaseResponse<LoginResponse> _value;
     try {
-      _value = BaseResponseR<LoginResponse>.fromJson(
+      _value = BaseResponse<LoginResponse>.fromJson(
         _result.data!,
         (json) => LoginResponse.fromJson(json as Map<String, dynamic>),
       );

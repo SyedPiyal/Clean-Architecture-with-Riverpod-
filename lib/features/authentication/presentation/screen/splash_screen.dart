@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../providers/auth_providers.dart';
+import 'package:rso_login/features/authentication/presentation/providers/auth_notifier.dart';
 import 'device_register_screen.dart';
 import 'home_screen.dart';
 
@@ -14,20 +13,31 @@ class SplashScreen extends ConsumerStatefulWidget {
 
 class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
-  Widget build(BuildContext context) {
-    return FutureBuilder<bool>(
-      future: ref.read(authNotifierProvider.notifier).isLoggedIn(),
-      builder: (context, snapshot) {
-        if (!snapshot.hasData) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
+  void initState() {
+    super.initState();
+    _checkLoginStatus();
+  }
 
-        return snapshot.data!
-            ? const HomeScreen()
-            : const DeviceRegisterScreen();
-      },
-    );
+  Future<void> _checkLoginStatus() async {
+    final isLoggedIn = await ref.read(authProvider.notifier).isLoggedIn();
+
+    if (isLoggedIn) {
+      if (mounted) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => const HomeScreen()),
+        );
+      }
+    } else {
+      if (mounted) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => const DeviceRegisterScreen()),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(body: Center(child: CircularProgressIndicator()));
   }
 }

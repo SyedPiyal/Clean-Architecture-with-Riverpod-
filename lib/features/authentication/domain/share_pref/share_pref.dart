@@ -1,9 +1,7 @@
-import 'package:shared_preferences/shared_preferences.dart';
 
-abstract class AuthLocalDataSource {
+abstract class SharePrefer {
   Future<void> saveToken(String token);
   Future<String?> getToken();
   Future<void> clearToken();
 }
-
 

@@ -1,28 +1,71 @@
-import '../model/api_url.dart';
-import '../utils/url_type.dart';
 
 class AppConfig {
-  static final UrlType _urlType = UrlType.TEST_V9;
+  static final String _env = const String.fromEnvironment(
+    'ENV',
+    defaultValue: 'test',
+  );
 
-  static APIUrl baseUrls() {
-    switch (_urlType) {
-      case UrlType.TEST_V9:
-        return _testMySql164;
+  static String get baseUrl {
+    switch (_env.toLowerCase()) {
+      case 'dev':
+        return "https://dev.banglalink.com/api/";
+      case 'prod':
+        return "https://api.banglalink.com/";
+      case 'test':
       default:
-        throw Exception("Unknown URL Type");
+        return "https://test.banglalink.net/SfaAppApi/api/";
     }
   }
-
-  static final APIUrl _testMySql164 = APIUrl(
-    baseUrl: "https://salesforceapptest.banglalink.net/SfaAppApi/api/",
-    kpiUrl: "https://salesforceapptest.banglalink.net/salesForce30KpiApi/api/",
-    lmsUrl: "https://salesforceapptest.banglalink.net/SfaAppApi/api/",
-    ebUrl: "https://salesforceapptest.banglalink.net/salesForceAppEbApi/api/",
-    pdfUrl:
-        "https://salesforceapptest.banglalink.net/blsalesforceapp/UserFiles/TrainingContent/",
-    surveyBaseUrl: "https://salesforceapptest.banglalink.net/SFA_MYSQL_WEB",
-    notificationUrl:
-        "https://salesforceapptest.banglalink.net/blsalesforceapp/UserFiles/Notification/",
-    benefitImageUrl: "https://salesforceapptest.banglalink.net/SFA_MYSQL_WEB",
-  );
 }
+
+
+//class AppConfig {
+//   // Read environment from Dart define, fallback to test
+//   static final Environment _env = _parseEnv(
+//     const String.fromEnvironment('ENV', defaultValue: 'test'),
+//   );
+//
+//   // Convert string to enum
+//   static Environment _parseEnv(String env) {
+//     switch (env.toLowerCase()) {
+//       case 'dev':
+//         return Environment.dev;
+//       case 'prod':
+//         return Environment.prod;
+//       case 'test':
+//       default:
+//         return Environment.test;
+//     }
+//   }
+//
+//   // Base URL for current environment
+//   static String get baseUrl {
+//     switch (_env) {
+//       case Environment.dev:
+//         return "https://dev.banglalink.com/api/";
+//       case Environment.test:
+//         return "https://test.banglalink.net/SfaAppApi/api/";
+//       case Environment.prod:
+//         return "https://api.banglalink.com/";
+//     }
+//   }
+//
+//   // Optional: expose current environment
+//   static Environment get environment => _env;
+// }
+
+
+// class AppConfig {
+//   static const Environment _env = Environment.test;
+//
+//   static String get baseUrl {
+//     switch (_env) {
+//       case Environment.dev:
+//         return "https://dev.example.com/api/";
+//       case Environment.test:
+//         return "https://sfa.banglalink.net/SfaAppApi/api/";
+//       case Environment.prod:
+//         return "https://api.example.com/";
+//     }
+//   }
+// }
