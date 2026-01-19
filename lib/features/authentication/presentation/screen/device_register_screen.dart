@@ -1,14 +1,13 @@
 import 'dart:io';
-
 import 'package:device_info_plus/device_info_plus.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:rso_login/core/utils/theme/app_colors.dart';
-import 'package:rso_login/features/authentication/presentation/screen/otp_screen.dart';
 import '../../../../core/utils/enum/api_result.dart';
 import '../../../../core/utils/enum/auth_state.dart';
-import '../../domain/model/setup_request.dart';
+import '../../../../gen/assets.gen.dart';
+import '../../data/model/setup_request.dart';
 import '../providers/auth_notifier.dart';
 
 class DeviceRegisterScreen extends ConsumerStatefulWidget {
@@ -67,7 +66,6 @@ class _DeviceRegisterScreenState extends ConsumerState<DeviceRegisterScreen> {
   }
 
   Future<void> _requestOtp() async {
-    // Get notifier from Riverpod
     final authNotifier = ref.read(authProvider.notifier);
 
     final result = await authNotifier.requestOtp(
@@ -81,14 +79,12 @@ class _DeviceRegisterScreenState extends ConsumerState<DeviceRegisterScreen> {
     );
 
     if (result.type == APIResultType.success) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => OTPVerifyScreen(
-            deviceId: _installationId,
-            userCode: _userIdController.text.trim(),
-          ),
-        ),
+      context.goNamed(
+        'login',
+        extra: {
+          'deviceId': _installationId,
+          'userCode': _userIdController.text.trim(),
+        },
       );
     } else {
       final errorMessage = result.error;
@@ -118,8 +114,7 @@ class _DeviceRegisterScreenState extends ConsumerState<DeviceRegisterScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset(
-                "assets/images/bl_icon.png",
+              Assets.images.blIcon.image(
                 height: 80,
                 width: 80,
                 fit: BoxFit.cover,

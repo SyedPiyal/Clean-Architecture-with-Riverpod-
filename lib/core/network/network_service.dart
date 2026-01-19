@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
-import '../../features/authentication/domain/model/login_request.dart';
-import '../../features/authentication/domain/model/login_response.dart';
-import '../../features/authentication/domain/model/setup_request.dart';
-import '../../features/authentication/domain/model/setup_response.dart';
+import '../../features/authentication/data/model/login_request.dart';
+import '../../features/authentication/data/model/login_response.dart';
+import '../../features/authentication/data/model/setup_request.dart';
+import '../../features/authentication/data/model/setup_response.dart';
 import '../model/base_response.dart';
 
 part 'network_service.g.dart';

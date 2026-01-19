@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:io';
-
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -9,13 +7,13 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:rso_login/features/authentication/presentation/providers/auth_notifier.dart';
 import 'package:rso_login/features/authentication/presentation/screen/create_password.dart';
 import 'package:smart_auth/smart_auth.dart';
+import '../../../../core/common/widgtes/custom_pin_code_field.dart';
 import '../../../../core/utils/enum/api_result.dart';
 import '../../../../core/model/base_response.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/utils/enum/auth_state.dart';
 import '../../../../core/utils/theme/app_colors.dart';
-import '../../domain/model/setup_request.dart';
-import '../providers/auth_state.dart';
+import '../../data/model/setup_request.dart';
 
 class OTPVerifyScreen extends ConsumerStatefulWidget {
   final String deviceId;
@@ -41,7 +39,7 @@ class _OTPVerifyScreenState extends ConsumerState<OTPVerifyScreen> {
   bool loading = false;
   bool _showTimer = false;
   Timer? _timer;
-  int _start = 30; // Set the countdown to 30 seconds
+  int _start = 30;
   String _installationId = 'Unknown';
   final smartAuth = SmartAuth.instance;
 
@@ -188,7 +186,7 @@ class _OTPVerifyScreenState extends ConsumerState<OTPVerifyScreen> {
                   horizontal: 8.0,
                   vertical: 20,
                 ),
-                child: PinCodeTextField(
+                child: CustomPinCodeField(
                   controller: textEditingController,
                   length: 6,
                   onChanged: (value) {
@@ -196,22 +194,6 @@ class _OTPVerifyScreenState extends ConsumerState<OTPVerifyScreen> {
                       currentText = value;
                     });
                   },
-                  appContext: context,
-                  keyboardType: TextInputType.number,
-                  pinTheme: PinTheme(
-                    borderRadius: const BorderRadius.all(Radius.circular(10)),
-                    shape: PinCodeFieldShape.circle,
-                    fieldHeight: 50,
-                    fieldWidth: 50,
-                    errorBorderColor: AppColors.error,
-                    activeColor: Color(0xffDEDEDE),
-                    selectedColor: Colors.blueGrey,
-                    disabledColor: AppColors.error,
-                    inactiveColor: Color(0xffDEDEDE),
-                    selectedFillColor: Colors.white,
-                    inactiveFillColor: Colors.white,
-                    activeFillColor: Colors.white,
-                  ),
                 ),
               ),
             ),

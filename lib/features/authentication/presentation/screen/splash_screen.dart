@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:rso_login/features/authentication/presentation/providers/auth_notifier.dart';
 import 'device_register_screen.dart';
 import 'home_screen.dart';
@@ -23,15 +24,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
     if (isLoggedIn) {
       if (mounted) {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => const HomeScreen()),
-        );
+        context.goNamed('home');
       }
     } else {
       if (mounted) {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => const DeviceRegisterScreen()),
-        );
+        context.goNamed('deviceRegister');
       }
     }
   }

@@ -1,12 +1,12 @@
-import 'package:rso_login/features/authentication/domain/model/login_response.dart';
 
 import '../../../../core/injectable/configure_dependencies.dart';
 import '../../domain/datasource/auth_remote_data_source.dart';
-import '../../domain/model/login_request.dart';
-import '../../domain/model/setup_request.dart';
-import '../../domain/model/setup_response.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../../../core/model/base_response.dart';
+import '../model/login_request.dart';
+import '../model/login_response.dart';
+import '../model/setup_request.dart';
+import '../model/setup_response.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   @override

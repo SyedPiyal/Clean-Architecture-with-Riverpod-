@@ -11,7 +11,8 @@ import 'package:rso_login/features/authentication/presentation/screen/login_scre
 import '../../../../core/utils/enum/api_result.dart';
 import '../../../../core/model/base_response.dart';
 import '../../../../core/utils/enum/auth_state.dart';
-import '../../domain/model/setup_request.dart';
+import '../../../../gen/assets.gen.dart';
+import '../../data/model/setup_request.dart';
 
 class CreatePasswordScreen extends ConsumerStatefulWidget {
   final String deviceId;
@@ -140,8 +141,7 @@ class _CreatePasswordScreenState extends ConsumerState<CreatePasswordScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset(
-                "assets/images/bl_icon.png",
+              Assets.images.blIcon.image(
                 height: 80,
                 width: 80,
                 fit: BoxFit.cover,

@@ -1,5 +1,5 @@
 import '../../../../core/utils/enum/auth_state.dart';
-import '../../domain/model/setup_response.dart';
+import '../../data/model/setup_response.dart';
 
 
 class AuthState {

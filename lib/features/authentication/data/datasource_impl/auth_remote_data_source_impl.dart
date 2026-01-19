@@ -3,11 +3,11 @@ import '../../../../core/injectable/configure_dependencies.dart';
 import '../../../../core/network/network_service.dart';
 import '../../domain/datasource/auth_remote_data_source.dart';
 import '../../../../core/model/base_response.dart';
-import '../../domain/model/login_request.dart';
-import '../../domain/model/login_response.dart';
-import '../../domain/model/setup_request.dart';
-import '../../domain/model/setup_response.dart';
 import '../../domain/share_pref/share_pref.dart';
+import '../model/login_request.dart';
+import '../model/login_response.dart';
+import '../model/setup_request.dart';
+import '../model/setup_response.dart';
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
@@ -58,9 +58,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       final response = await getIt<NetworkService>().signIn(request);
 
       if (response.data != null && response.data!.accessToken != null) {
-        await getIt<SharePrefer>().saveToken(
-          response.data!.accessToken!,
-        );
+        await getIt<SharePrefer>().saveToken(response.data!.accessToken!);
       }
 
       return response;
@@ -87,18 +85,25 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 BaseResponse<T> _dioErrorResponse<T>(DioException e) {
   if (e.response?.data != null) {
     return BaseResponse<T>.fromJson(
-      e.response!.data as Map<String, dynamic>,
-      (_) => null,
+      e.response!.data as Map<String, dynamic>, (_) => null,
     );
   }
 
-  if (e.type == DioExceptionType.connectionTimeout) {
-    return BaseResponse<T>(statusCode: 408, message: 'Connection timeout');
+  switch (e.response?.statusCode) {
+    case 404:
+      return BaseResponse<T>(statusCode: 404, message: 'Resource not found');
+    case 500:
+      return BaseResponse<T>(statusCode: 500, message: 'Server error');
+    case 401:
+      return BaseResponse<T>(statusCode: 401, message: 'Unauthorized');
+    default:
+      if (e.type == DioExceptionType.connectionTimeout) {
+        return BaseResponse<T>(statusCode: 408, message: 'Connection timeout');
+      }
+      if (e.type == DioExceptionType.connectionError) {
+        return BaseResponse<T>(statusCode: 503, message: 'No internet connection');
+      }
+      return BaseResponse<T>(statusCode: 500, message: 'Something went wrong');
   }
-
-  if (e.type == DioExceptionType.connectionError) {
-    return BaseResponse<T>(statusCode: 503, message: 'No internet connection');
-  }
-
-  return BaseResponse<T>(statusCode: 500, message: 'Something went wrong');
 }
+

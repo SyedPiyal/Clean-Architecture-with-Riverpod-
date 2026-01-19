@@ -1,8 +1,8 @@
 import '../../../../core/model/base_response.dart';
-import '../model/login_request.dart';
-import '../model/login_response.dart';
-import '../model/setup_request.dart';
-import '../model/setup_response.dart';
+import '../../data/model/login_request.dart';
+import '../../data/model/login_response.dart';
+import '../../data/model/setup_request.dart';
+import '../../data/model/setup_response.dart';
 
 abstract class AuthRemoteDataSource {
   Future<BaseResponse<SetupResponse>> getOtp(SetupRequest request);

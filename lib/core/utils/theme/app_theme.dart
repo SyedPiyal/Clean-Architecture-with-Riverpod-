@@ -32,6 +32,7 @@ class AppThemes {
         borderRadius: BorderRadius.circular(10),
       ),
     ),
+
   );
 
   /// Dark ThemeData

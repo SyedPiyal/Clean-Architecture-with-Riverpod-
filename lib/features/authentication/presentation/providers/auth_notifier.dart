@@ -1,15 +1,17 @@
-import 'package:rso_login/features/authentication/domain/model/login_response.dart';
+import 'package:rso_login/features/authentication/domain/usecase/change_password_usecase.dart';
+import 'package:rso_login/features/authentication/domain/usecase/get_otp_usecase.dart';
+import 'package:rso_login/features/authentication/domain/usecase/login_usecase.dart';
+import 'package:rso_login/features/authentication/domain/usecase/verify_otp_usecase.dart';
 import '../../../../core/injectable/configure_dependencies.dart';
 import '../../../../core/utils/enum/auth_state.dart';
-import '../../domain/model/login_request.dart';
-import '../../domain/model/setup_request.dart';
-import '../../domain/model/setup_response.dart';
-import '../../domain/repositories/auth_repository.dart';
+import '../../data/model/login_request.dart';
+import '../../data/model/login_response.dart';
+import '../../data/model/setup_request.dart';
+import '../../data/model/setup_response.dart';
 import '../../domain/share_pref/share_pref.dart';
 import '../../../../core/utils/enum/api_result.dart';
 import '../../../../core/model/base_response.dart';
 import 'auth_state.dart';
-
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'auth_notifier.g.dart';
@@ -27,7 +29,7 @@ class AuthNotifier extends _$AuthNotifier {
   }) async {
     state = state.copyWith(status: AuthStatus.loading);
 
-    final result = await getIt.get<AuthRepository>().getOtp(request);
+    final result = await getIt.get<GetOtpUseCase>().requestOtp(request);
 
     state = result.type == APIResultType.success
         ? state.copyWith(status: AuthStatus.success)
@@ -42,7 +44,7 @@ class AuthNotifier extends _$AuthNotifier {
   }) async {
     state = state.copyWith(status: AuthStatus.loading);
 
-    final result = await getIt.get<AuthRepository>().verifyOtp(request);
+    final result = await getIt.get<VerifyOtpUseCase>().verifyOtp(request);
 
     if (result.type == APIResultType.success) {
       state = state.copyWith(
@@ -62,7 +64,9 @@ class AuthNotifier extends _$AuthNotifier {
   }) async {
     state = state.copyWith(status: AuthStatus.loading);
 
-    final result = await getIt.get<AuthRepository>().changePassword(request);
+    final result = await getIt.get<ChangePasswordUseCase>().changePassword(
+      request,
+    );
 
     state = result.type == APIResultType.success
         ? state.copyWith(status: AuthStatus.success)
@@ -77,14 +81,12 @@ class AuthNotifier extends _$AuthNotifier {
   }) async {
     state = state.copyWith(status: AuthStatus.loading);
 
-    final result = await getIt.get<AuthRepository>().login(request);
+    final result = await getIt.get<LoginUseCase>().loginRequest(request);
 
     if (result.type == APIResultType.success) {
       final loginResponse = result.data;
       if (loginResponse != null && loginResponse.accessToken != null) {
-        await getIt.get<SharePrefer>().saveToken(
-          loginResponse.accessToken!,
-        );
+        await getIt.get<SharePrefer>().saveToken(loginResponse.accessToken!);
       }
       state = state.copyWith(status: AuthStatus.success);
     } else {
@@ -100,3 +102,6 @@ class AuthNotifier extends _$AuthNotifier {
     return token != null && token.isNotEmpty;
   }
 }
+
+/// Flow
+///Notifier → UseCase → repository → datasource

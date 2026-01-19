@@ -12,7 +12,8 @@ import 'package:rso_login/features/authentication/presentation/screen/home_scree
 import '../../../../core/utils/enum/api_result.dart';
 import '../../../../core/model/base_response.dart';
 import '../../../../core/utils/enum/auth_state.dart';
-import '../../domain/model/login_request.dart';
+import '../../../../gen/assets.gen.dart';
+import '../../data/model/login_request.dart';
 import '../providers/auth_state.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -134,8 +135,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset(
-                "assets/images/bl_icon.png",
+              Assets.images.blIcon.image(
                 height: 80,
                 width: 80,
                 fit: BoxFit.cover,

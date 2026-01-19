@@ -1,9 +1,7 @@
-
-
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
 import 'package:rso_login/core/injectable/configure_dependencies.config.dart';
-import '../di/register_api_services.dart';
+import '../di/register_dependencies.dart';
 
 final getIt = GetIt.instance;
 
@@ -14,6 +12,5 @@ final getIt = GetIt.instance;
 )
 Future<void> configureDependencies() async {
   getIt.init();
-  await registerApiServices();
-
+  await registerDependencies();
 }
